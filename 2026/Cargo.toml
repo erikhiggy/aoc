@@ -1,0 +1,22 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+edition = "2024"
+
+# Each day is its own binary, auto-discovered by Cargo:
+#   src/bin/day01/main.rs  ->  cargo run --bin day01
+# (src/bin/day01.rs also works)
+
+[dependencies]
+
+# Light optimization for debug builds so brute-force solutions aren't painfully slow,
+# while keeping debug assertions and overflow checks on.
+[profile.dev]
+opt-level = 1
+
+# Dependencies are compiled once, so optimize them fully even in dev.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+debug = true # keep symbols for profiling
