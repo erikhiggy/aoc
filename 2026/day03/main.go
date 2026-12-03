@@ -6,9 +6,10 @@ import (
 	"aoc2026/lib"
 )
 
-func countSquares(in []string) int {
+func countSquares(in []string) (int, int) {
 	grid := lib.Get2DGrid(in)
 	squares := 0
+	rotated := 0
 	for i := range grid {
 		for j, c := range grid[i] {
 			if c == "." {
@@ -29,12 +30,33 @@ func countSquares(in []string) int {
 					squares++
 				}
 			}
+
+			maxL, maxR := min(len(grid[0])-1-j, len(grid)-1-i), min(j, len(grid)-1-i)
+			rotated += countRotated(grid, i, j, maxL, maxR)
 		}
 	}
-	return squares
+	return squares, squares + rotated
+}
+
+func countRotated(grid [][]string, row, col, maxL, maxR int) int {
+	count := 0
+	for r := 1; r <= maxR; r++ {
+		for l := 1; l <= maxL; l++ {
+			if grid[row+r][col+l] == "." {
+				continue
+			}
+
+			if row+r+l <= len(grid)-1 && grid[row+r+l][col+l-r] == "#" && grid[row+l][col-r] == "#" {
+				count++
+			}
+		}
+	}
+	return count
 }
 
 func main() {
 	in := lib.ParseInput("input.txt")
-	fmt.Println("Part 1:", countSquares(in))
+	part1, part2 := countSquares(in)
+	fmt.Println("Part 1:", part1)
+	fmt.Println("Part 2:", part2)
 }
