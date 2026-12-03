@@ -1,33 +1,11 @@
 package main
 
 import (
-	"bufio"
+	"aoc2026/lib"
 	"cmp"
 	"fmt"
-	"log"
-	"os"
 	"slices"
 )
-
-func parseInput(fileName string) []string {
-	file, err := os.Open(fileName)
-	if err != nil {
-		log.Fatalf("failed to open file: %s", err)
-	}
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
-
-	var lines []string
-	for scanner.Scan() {
-		lines = append(lines, scanner.Text())
-	}
-
-	if err := scanner.Err(); err != nil {
-		log.Fatalf("error reading file: %s", err)
-	}
-	return lines
-}
 
 func computeDist(program string) int {
 	seq := "roygbv"
@@ -67,7 +45,7 @@ func computeMaxDist(program string) int {
 }
 
 func main() {
-	in := parseInput("input.txt")
+	in := lib.ParseInput("input.txt")
 	program := in[0]
 	fmt.Println("Part 1", computeDist(program))
 	fmt.Println("Part 2", computeMaxDist(program))
