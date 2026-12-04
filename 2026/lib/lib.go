@@ -55,3 +55,9 @@ func MustInt(s string) int {
 	}
 	return res
 }
+
+func PrintMap[K comparable, V comparable](m map[K]V) {
+	for k, v := range m {
+		fmt.Printf("%v: %v\n", k, v)
+	}
+}
