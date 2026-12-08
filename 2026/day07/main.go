@@ -49,18 +49,18 @@ func main() {
 		}
 	}
 
-	stack := []string{"SHOVEL"}
-	for len(stack) > 0 {
-		top := stack[len(stack)-1]
+	var stack lib.Stack[string]
+	for !stack.IsEmpty() {
+		top, _ := stack.Pop()
 
 		switch instrMap[top].kind {
 		case "at":
 		case "between":
 			if instrMap[instrMap[top].ref1].kind != "at" {
-				stack = append(stack, instrMap[top].ref1)
+				stack.Push(instrMap[top].ref1)
 			}
 			if instrMap[instrMap[top].ref2].kind != "at" {
-				stack = append(stack, instrMap[top].ref2)
+				stack.Push(instrMap[top].ref2)
 			}
 
 			if instrMap[instrMap[top].ref1].kind == "at" && instrMap[instrMap[top].ref2].kind == "at" {
@@ -72,11 +72,10 @@ func main() {
 					e.y = y
 					instrMap[top] = e
 				}
-				stack = stack[0 : len(stack)-1]
 			}
 		case "from":
 			if instrMap[instrMap[top].ref1].kind != "at" {
-				stack = append(stack, instrMap[top].ref1)
+				stack.Push(instrMap[top].ref1)
 			} else {
 				if e, ok := instrMap[top]; ok {
 					x := e.x + instrMap[instrMap[top].ref1].x
@@ -86,7 +85,6 @@ func main() {
 					e.y = y
 					instrMap[top] = e
 				}
-				stack = stack[0 : len(stack)-1]
 			}
 		}
 	}
